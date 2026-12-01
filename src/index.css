@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* Extracted from Color palette.jpg */
+  --bg-void: #0B0B0B;
+  --accent-crimson: #8B0D1A;
+  --text-primary: #F5F2ED;
+
+  /* Extracted from color palette 2.jpg */
+  --bg-surface: #19171b;
+  --accent-blood: #75020f;
+  --accent-maroon: #51080d;
+  --accent-wine: #2b0307;
+
+  /* Halloween Accent & Glow Tokens (from hand.jpg, 1.jpg, button.jpg) */
+  --accent-primary: #ff6b00;
+  --accent-primary-bright: #ff9e2c;
+  --accent-secondary: #9333ea;
+  --accent-frank: #63b34b;
+  --text-muted: #b8b0a8;
+  --border-glow: rgba(255, 107, 0, 0.42);
+  --border-crimson: rgba(139, 13, 26, 0.65);
+
+  scrollbar-color: #75020f #0B0B0B;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0B0B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #75020f;
+    border-radius: 999px;
+    border: 2px solid #0B0B0B;
+  }
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Visually hidden utility per accessibility guidance */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible high-contrast focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #ff9e2c;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* Form validation only after interaction */
+.kiro-input {
+  background-color: rgba(11, 11, 11, 0.85);
+  border: 1px solid rgba(245, 242, 237, 0.16);
+  color: #F5F2ED;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.kiro-input:focus {
+  border-color: rgba(255, 107, 0, 0.75);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16);
+}
+
+.kiro-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #ef4444;
+  background-color: rgba(117, 2, 15, 0.25);
+}
+
+.kiro-input:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(99, 179, 75, 0.65);
+}
+
+.kiro-error-msg {
+  display: none;
+  color: #fca5a5;
+  font-size: 0.84rem;
+  margin-top: 0.35rem;
+}
+
+.kiro-input:is(:user-invalid, .user-invalid-fallback) + .kiro-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Liquid-Glass Button styling inspired by button.jpg + palette 2 */
+.spooky-liquid-btn {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(155deg, rgba(25, 23, 27, 0.92) 0%, rgba(117, 2, 15, 0.85) 55%, rgba(43, 3, 7, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.65),
+    0 12px 30px -6px rgba(139, 13, 26, 0.65),
+    0 0 18px rgba(255, 107, 0, 0.28);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.spooky-liquid-btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px 10% auto 10%;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spooky-liquid-btn--pumpkin {
+  background: linear-gradient(155deg, rgba(25, 23, 27, 0.88) 0%, rgba(180, 58, 12, 0.85) 52%, rgba(81, 8, 13, 0.95) 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 240, 210, 0.45),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.65),
+    0 14px 34px -6px rgba(255, 107, 0, 0.58),
+    0 0 22px rgba(255, 107, 0, 0.32);
+}
+
+.spooky-liquid-btn--violet {
+  background: linear-gradient(155deg, rgba(25, 23, 27, 0.9) 0%, rgba(107, 33, 168, 0.82) 55%, rgba(25, 23, 27, 0.96) 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(240, 220, 255, 0.42),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.65),
+    0 14px 34px -6px rgba(147, 51, 234, 0.58),
+    0 0 20px rgba(168, 85, 247, 0.32);
+}
+
+.spooky-liquid-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.65),
+    0 16px 38px -4px rgba(255, 107, 0, 0.68),
+    0 0 26px rgba(139, 13, 26, 0.58);
+}
+
+.spooky-liquid-btn:active {
+  transform: scale(0.95);
+}
+
+@media (forced-colors: active) {
+  .spooky-liquid-btn {
+    border: 2px solid ButtonText;
+  }
+}
+
+/* Chromatic shimmer sweep inside SpookyButton */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.spooky-shimmer {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spooky-liquid-btn:hover .spooky-shimmer {
+    opacity: 1;
+    animation: shimmer-sweep 0.9s ease-out forwards;
+  }
+}
+
+/* Ember particle rise */
+@keyframes ember-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-28px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spooky-liquid-btn:hover .ember-dot {
+    animation: ember-float 0.85s ease-out infinite;
+  }
+}
+
+/* Rotating conic border for Registration Card */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-rotate {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.conic-ember-card {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    #19171b 0deg,
+    #8B0D1A 70deg,
+    #ff6b00 130deg,
+    #19171b 200deg,
+    #9333ea 270deg,
+    #ff9e2c 315deg,
+    #19171b 360deg
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .conic-ember-card {
+    animation: border-rotate 7s linear infinite;
+  }
+}
+
+/* CRT scanline & static textures */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.36) 3px,
+    rgba(0, 0, 0, 0.36) 4px
+  );
+}
+
+.crt-vignette {
+  background: radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+/* Gentle idle float for reduced-motion safe decorative elements */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-gentle-float {
+    animation: gentle-float 4s ease-in-out infinite;
+  }
+}
+
+/* Bat wing flap animation */
+@keyframes bat-wing-left {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(34deg);
+  }
+}
+
+@keyframes bat-wing-right {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-34deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bat-wing-l {
+    transform-origin: 32px 24px;
+    animation: bat-wing-left 0.32s ease-in-out infinite;
+  }
+  .bat-wing-r {
+    transform-origin: 32px 24px;
+    animation: bat-wing-right 0.32s ease-in-out infinite;
+  }
+}

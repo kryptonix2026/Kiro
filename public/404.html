@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <title>KIROWEEN | Redirecting to the Crypt...</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0b0b0b;
+        color: #f5f2ed;
+        font-family: system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+      }
+    </style>
+    <script>
+      (function () {
+        var l = window.location;
+        var path = l.pathname || '/';
+        var clean = path.replace(/\/+$/, '');
+        var segments = clean.split('/').filter(Boolean);
+        var last = segments[segments.length - 1] || '';
+        // If deployed on GitHub Pages under /<repo>/..., preserve the repo prefix when redirecting to hash route.
+        var base = '/';
+        if (segments.length >= 2) {
+          base = '/' + segments[0] + '/';
+        } else if (segments.length === 1 && last !== '404' && last !== '404.html') {
+          base = '/' + segments[0] + '/';
+        }
+        var targetHash = last === '404' || last === '404.html' ? '#/404' : '#/404';
+        l.replace(l.protocol + '//' + l.host + base + targetHash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Summoning the crypt...</p>
+  </body>
+</html>
